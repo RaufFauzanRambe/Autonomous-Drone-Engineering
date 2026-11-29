@@ -1,0 +1,78 @@
+{
+  "board": {
+    "name": "ade-fc-h743",
+    "revision": "rev-b",
+    "mcu": {
+      "family": "STM32H7",
+      "part": "STM32H743VIT6",
+      "core_clock_mhz": 480,
+      "flash_kb": 2048,
+      "sram_kb": 1024
+    }
+  },
+  "buses": {
+    "spi1": {
+      "pins": ["PA5_SCK", "PA6_MISO", "PA7_MOSI"],
+      "speed_hz": 10000000,
+      "devices": [
+        { "name": "imu_accel", "cs": "PA4", "part": "BMI088" },
+        { "name": "imu_gyro", "cs": "PC15", "part": "BMI088" }
+      ]
+    },
+    "i2c1": {
+      "pins": ["PB8_SCL", "PB9_SDA"],
+      "speed_hz": 400000,
+      "devices": [
+        { "name": "barometer", "address": "0x77", "part": "BMP390" },
+        { "name": "power_monitor", "address": "0x40", "part": "INA226" }
+      ]
+    },
+    "usart2": {
+      "pins": ["PD5_TX", "PD6_RX"],
+      "baud": 100000,
+      "format": "8E2",
+      "inverted": true,
+      "devices": [{ "name": "rc_receiver", "part": "ELRS-RX", "protocol": "sbus" }]
+    },
+    "usart3": {
+      "pins": ["PD8_TX", "PD9_RX"],
+      "baud": 115200,
+      "format": "8N1",
+      "devices": [{ "name": "gps", "part": "NEO-M8N", "protocol": "ubx" }]
+    },
+    "uart4": {
+      "pins": ["PA0_TX", "PA1_RX"],
+      "baud": 57600,
+      "format": "8N1",
+      "devices": [{ "name": "telemetry_radio", "protocol": "mavlink2" }]
+    },
+    "sdmmc1": {
+      "pins": ["PC8", "PC9", "PC10", "PC11", "PC12", "PD2"],
+      "speed_mhz": 50,
+      "devices": [{ "name": "blackbox", "part": "microSD" }]
+    }
+  },
+  "timers": {
+    "tim1": {
+      "channels": ["PE9", "PE11", "PE13", "PE14"],
+      "function": "dshot600",
+      "devices": ["motor_fr", "motor_rr", "motor_rl", "motor_fl"]
+    },
+    "tim3": { "channels": ["PB0"], "function": "buzzer" },
+    "tim4": { "channels": ["PB1", "PB14"], "function": "status_led" }
+  },
+  "adc": {
+    "adc1": { "channels": ["PC0"], "function": "battery_cell_6" },
+    "adc2": { "channels": ["PC1"], "function": "rssi" },
+    "adc3": { "channels": ["PC2"], "function": "board_temperature" }
+  },
+  "gpio": {
+    "exti_pb2": { "function": "imu_data_ready", "edge": "rising" }
+  },
+  "motor_map": {
+    "motor_fr": { "position_body_m": [0.159, 0.159, 0.0], "spin": "cw" },
+    "motor_rr": { "position_body_m": [-0.159, 0.159, 0.0], "spin": "ccw" },
+    "motor_rl": { "position_body_m": [-0.159, -0.159, 0.0], "spin": "cw" },
+    "motor_fl": { "position_body_m": [0.159, -0.159, 0.0], "spin": "ccw" }
+  }
+}

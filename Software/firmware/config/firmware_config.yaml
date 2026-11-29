@@ -1,0 +1,27 @@
+# ADE flight firmware runtime configuration.
+# Flat "key: value" subset of YAML: comments (#), blank lines and dotted
+# keys are supported by the firmware loader (see src/configuration.cpp).
+
+firmware.name: ade-fc
+firmware.version: 0.1.0
+
+# Scheduler / loop rates [Hz]
+loop.rate_hz: 1000
+loop.attitude_hz: 500
+loop.navigation_hz: 100
+loop.telemetry_hz: 10
+loop.blackbox_hz: 250
+
+# Watchdog
+watchdog.timeout_ms: 500
+
+# RC failsafe
+rc.failsafe_timeout_ms: 250
+
+# Battery protection (per cell, volts)
+battery.warning_cell_v: 3.45
+battery.land_cell_v: 3.30
+
+# Motor output
+motors.enabled: true
+motors.dshot_rate: 600
