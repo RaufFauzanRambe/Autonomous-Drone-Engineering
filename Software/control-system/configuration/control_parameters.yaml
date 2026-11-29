@@ -1,0 +1,47 @@
+# ADE-450 control gains and limits.
+# Bench-validated starting points: tune in simulation first, then on the
+# bench with propellers removed, then in flight. Values are normalised:
+# controllers output [-1, 1] torque and [0, 1] thrust.
+
+rate_controller:            # inner loop, 1 kHz
+  roll_kp: 0.25
+  roll_ki: 0.60
+  roll_kd: 0.003
+  pitch_kp: 0.25
+  pitch_ki: 0.60
+  pitch_kd: 0.003
+  yaw_kp: 0.35
+  yaw_ki: 0.30
+  yaw_kd: 0.0
+  derivative_filter_tau: 0.02
+
+attitude_controller:       # 500 Hz
+  roll_kp: 6.0
+  roll_ki: 0.2
+  roll_kd: 0.05
+  pitch_kp: 6.0
+  pitch_ki: 0.2
+  pitch_kd: 0.05
+  yaw_kp: 2.5
+  yaw_ki: 0.1
+  yaw_kd: 0.0
+
+position_controller:       # 50-100 Hz
+  kp_pos: [1.2, 1.2, 1.0]   # NED position -> velocity setpoint
+  kp_vel: [0.35, 0.35, 1.5]
+  kd_vel: [0.05, 0.05, 0.10]
+
+limits:
+  max_speed_mps: 3.0        # position loop saturation
+  max_climb_mps: 2.0
+  max_rate_rads: 8.0         # attitude controller output saturation
+  max_tilt_deg: 35.0
+  max_yaw_rate_dps: 200.0
+
+mixer:
+  thrust_priority: true     # preserve total thrust when saturating
+  idle_throttle: 0.05
+
+failsafe:
+  rc_position_hold_s: 2.0   # hold position before auto-land after RC loss
+  low_battery_land_cell_v: 3.30
