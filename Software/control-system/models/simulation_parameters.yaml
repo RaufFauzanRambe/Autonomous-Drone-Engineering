@@ -1,0 +1,33 @@
+# ADE-450 vehicle parameters for control design and simulation.
+# Kept in sync with simulation/drone-models/model-definitions/drone_parameters.yaml
+# (checked by the simulation regression suite).
+
+vehicle:
+  name: ade-450
+  mass_kg: 1.934
+  inertia:
+    xx_kgm2: 0.021
+    yy_kgm2: 0.021
+    zz_kgm2: 0.038
+
+propulsion:
+  thrust_coefficient_n_per_rps2: 1.18e-5
+  torque_coefficient_nm_per_rps2: 2.36e-7
+  arm_length_m: 0.225
+  max_motor_omega_rps: 1150.0
+
+environment:
+  gravity_mps2: 9.80665
+  air_density_kgm3: 1.225
+
+aerodynamics:
+  linear_drag_n_per_mps: 0.10
+
+derived:
+  max_total_thrust_n: 62.4
+  thrust_to_weight: 3.29
+  hover_motor_omega_rps: 633.5
+
+simulation:
+  default_dt: 0.002
+  integration: rk4
