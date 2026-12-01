@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/health.schema.json",
+  "title": "ADE health snapshot",
+  "type": "object",
+  "required": ["overall", "components"],
+  "properties": {
+    "overall": {
+      "type": "string",
+      "enum": ["nominal", "degraded", "critical", "failure"]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "severity"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "severity": {
+            "type": "string",
+            "enum": ["nominal", "degraded", "critical", "failure"]
+          },
+          "detail": { "type": "string" },
+          "last_update_s": { "type": "number", "minimum": 0 },
+          "metrics": { "type": "object" }
+        }
+      }
+    }
+  }
+}
