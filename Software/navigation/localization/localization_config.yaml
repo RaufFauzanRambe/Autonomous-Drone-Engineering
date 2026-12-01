@@ -1,0 +1,25 @@
+# Localization model configuration.
+origin:
+  name: ade-test-field
+  latitude_deg: 52.3718
+  longitude_deg: 4.8962
+  altitude_msl_m: -3.0
+
+fusion:
+  gps_weight: 0.15            # correction gain per GPS fix
+  innovation_gate_m: 25.0      # reject fixes farther than this from prediction
+  max_gps_age_s: 1.0
+  static_start_s: 3.0          # accumulate fixes before first motion
+
+sensors:
+  gps:
+    enabled: true
+    horizontal_sigma_m: 1.5
+    vertical_sigma_m: 2.5
+    velocity_sigma_mps: 0.3
+  barometer:
+    enabled: true
+    altitude_offset_m: 0.0
+  rangefinder:
+    enabled: false
+    max_agl_m: 40.0
