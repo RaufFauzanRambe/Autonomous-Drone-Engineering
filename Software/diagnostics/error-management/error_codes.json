@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "errors": {
+    "1001": {
+      "component": "imu",
+      "severity": "critical",
+      "summary": "IMU initialisation failed",
+      "action": "disarm and inspect wiring",
+      "disarms": true
+    },
+    "1002": {
+      "component": "imu",
+      "severity": "critical",
+      "summary": "IMU data timeout (gyro silent > 50 ms)",
+      "action": "disarm immediately",
+      "disarms": true
+    },
+    "1003": {
+      "component": "imu",
+      "severity": "degraded",
+      "summary": "IMU variance below stuck threshold",
+      "action": "schedule sensor replacement",
+      "disarms": false
+    },
+    "2001": {
+      "component": "gps",
+      "severity": "warning",
+      "summary": "GPS fix lost",
+      "action": "degrade to AltitudeHold, alert pilot",
+      "disarms": false
+    },
+    "2002": {
+      "component": "gps",
+      "severity": "degraded",
+      "summary": "GPS HDOP above 2.0",
+      "action": "inhibit PositionHold / Mission modes",
+      "disarms": false
+    },
+    "3001": {
+      "component": "barometer",
+      "severity": "degraded",
+      "summary": "Barometer timeout",
+      "action": "inhibit AltitudeHold, use rangefinder",
+      "disarms": false
+    },
+    "4001": {
+      "component": "rc_link",
+      "severity": "critical",
+      "summary": "RC link lost > 250 ms",
+      "action": "failsafe: hold position, then land",
+      "disarms": false
+    },
+    "4002": {
+      "component": "rc_link",
+      "severity": "critical",
+      "summary": "RC failsafe flag asserted by receiver",
+      "action": "land immediately",
+      "disarms": false
+    },
+    "5001": {
+      "component": "battery",
+      "severity": "warning",
+      "summary": "Battery warning threshold (3.45 V/cell)",
+      "action": "notify pilot, prepare to land",
+      "disarms": false
+    },
+    "5002": {
+      "component": "battery",
+      "severity": "critical",
+      "summary": "Battery land threshold (3.30 V/cell)",
+      "action": "forced landing",
+      "disarms": false
+    },
+    "6001": {
+      "component": "estimator",
+      "severity": "critical",
+      "summary": "EKF innovation gate exceeded repeatedly",
+      "action": "reset estimator, restrict to Stabilize",
+      "disarms": false
+    },
+    "7001": {
+      "component": "esc",
+      "severity": "degraded",
+      "summary": "ESC telemetry lost on one motor",
+      "action": "derate thrust, land as soon as practicable",
+      "disarms": false
+    },
+    "8001": {
+      "component": "mission",
+      "severity": "warning",
+      "summary": "Geofence breach imminent (< 50 m margin)",
+      "action": "clamp setpoint inside fence",
+      "disarms": false
+    },
+    "9001": {
+      "component": "system",
+      "severity": "critical",
+      "summary": "Scheduler loop overrun detected",
+      "action": "reduce telemetry rate, log blackbox marker",
+      "disarms": false
+    }
+  }
+}

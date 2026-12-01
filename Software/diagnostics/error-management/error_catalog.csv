@@ -1,0 +1,15 @@
+code,component,severity,summary,action,disarms
+1001,imu,critical,IMU initialisation failed,disarm and inspect wiring,yes
+1002,imu,critical,IMU data timeout (gyro silent > 50 ms),disarm immediately,yes
+1003,imu,degraded,IMU variance below stuck threshold,schedule sensor replacement,no
+2001,gps,warning,GPS fix lost,degrade to AltitudeHold and alert pilot,no
+2002,gps,degraded,GPS HDOP above 2.0,inhibit PositionHold and Mission modes,no
+3001,barometer,degraded,Barometer timeout,inhibit AltitudeHold and use rangefinder,no
+4001,rc_link,critical,RC link lost > 250 ms,failsafe hold position then land,no
+4002,rc_link,critical,RC failsafe flag asserted by receiver,land immediately,no
+5001,battery,warning,Battery warning threshold (3.45 V/cell),notify pilot and prepare to land,no
+5002,battery,critical,Battery land threshold (3.30 V/cell),forced landing,no
+6001,estimator,critical,EKF innovation gate exceeded repeatedly,reset estimator and restrict to Stabilize,no
+7001,esc,degraded,ESC telemetry lost on one motor,derate thrust and land soon,no
+8001,mission,warning,Geofence breach imminent (< 50 m margin),clamp setpoint inside fence,no
+9001,system,critical,Scheduler loop overrun detected,reduce telemetry rate and log marker,no
