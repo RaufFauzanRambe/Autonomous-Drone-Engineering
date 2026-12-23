@@ -1,0 +1,8 @@
+# Python environment for the ADE simulation suite.
+numpy>=1.26          # linear algebra for models and physics
+scipy>=1.11          # optional: advanced integration / optimisation
+pyyaml>=6.0          # world, drone and scenario parsing
+jsonschema>=4.20     # optional: strict schema validation
+matplotlib>=3.8     # offline plotting of results
+pandas>=2.1          # result tables and regression baselines
+pytest>=7.4          # test runner
