@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/drone.schema.json",
+  "title": "ADE drone parameters",
+  "type": "object",
+  "required": ["vehicle", "propulsion", "environment"],
+  "properties": {
+    "vehicle": {
+      "type": "object",
+      "required": ["name", "mass_kg", "inertia"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+        "inertia": {
+          "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 },
+          "minItems": 3, "maxItems": 3
+        }
+      }
+    },
+    "propulsion": {
+      "type": "object",
+      "required": ["motors", "thrust_coefficient_n_per_rps2",
+                   "torque_coefficient_nm_per_rps2", "max_motor_omega_rps",
+                   "arm_length_m"],
+      "properties": {
+        "motors": { "type": "integer", "minimum": 1 },
+        "model": { "type": "string" },
+        "thrust_coefficient_n_per_rps2": { "type": "number", "exclusiveMinimum": 0 },
+        "torque_coefficient_nm_per_rps2": { "type": "number", "exclusiveMinimum": 0 },
+        "max_motor_omega_rps": { "type": "number", "exclusiveMinimum": 0 },
+        "arm_length_m": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["gravity_mps2"],
+      "properties": {
+        "gravity_mps2": { "type": "number", "exclusiveMinimum": 0 },
+        "air_density_kgm3": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

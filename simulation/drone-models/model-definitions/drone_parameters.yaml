@@ -1,0 +1,32 @@
+# ADE-450 drone parameters - source of truth for the simulation suite.
+vehicle:
+  name: ade-450
+  mass_kg: 1.934
+  inertia: [0.021, 0.021, 0.038]   # Ixx, Iyy, Izz [kg*m^2]
+
+propulsion:
+  motors: 4
+  model: 2812-1000kv
+  thrust_coefficient_n_per_rps2: 1.18e-5
+  torque_coefficient_nm_per_rps2: 2.36e-7
+  max_motor_omega_rps: 1150.0      # ~11,000 rpm on 4S
+  arm_length_m: 0.225              # CoG to motor axis [m]
+
+environment:
+  gravity_mps2: 9.80665
+  air_density_kgm3: 1.225
+
+aerodynamics:
+  linear_drag_n_per_mps: 0.10
+  propeller: 12x4.5-in-cf
+
+battery:
+  cells: 4
+  capacity_mah: 6000
+  internal_resistance_ohm: 0.0075
+
+derived:   # cross-checked by model-validation; do not edit by hand
+  max_total_thrust_n: 62.4
+  thrust_to_weight: 3.29
+  hover_motor_omega_rps: 633.5
+  hover_throttle: 0.55
