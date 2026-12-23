@@ -1,0 +1,36 @@
+# ADE-450 component mass budget (FRD positions relative to the geometric centre).
+# Mirrors hardware/frame-design/mechanical_design.md; sums to 1.934 kg.
+
+items:
+  - {name: airframe,        mass_kg: 0.320, position_m: [0.0, 0.0, 0.010],
+     inertia_diag: [0.004, 0.004, 0.007]}
+  - {name: landing_gear,    mass_kg: 0.085, position_m: [0.0, 0.0, -0.090],
+     inertia_diag: [0.0015, 0.0015, 0.0010]}
+  - {name: motor_fr,        mass_kg: 0.078, position_m: [0.159, 0.159, 0.0],
+     inertia_diag: [0.00004, 0.00004, 0.00007]}
+  - {name: motor_rr,        mass_kg: 0.078, position_m: [-0.159, 0.159, 0.0],
+     inertia_diag: [0.00004, 0.00004, 0.00007]}
+  - {name: motor_rl,        mass_kg: 0.078, position_m: [-0.159, -0.159, 0.0],
+     inertia_diag: [0.00004, 0.00004, 0.00007]}
+  - {name: motor_fl,        mass_kg: 0.078, position_m: [0.159, -0.159, 0.0],
+     inertia_diag: [0.00004, 0.00004, 0.00007]}
+  - {name: propeller_set,  mass_kg: 0.064, position_m: [0.0, 0.0, 0.005],
+     inertia_diag: [0.0002, 0.0002, 0.0004]}
+  - {name: esc_set,        mass_kg: 0.128, position_m: [0.0, 0.0, -0.015],
+     inertia_diag: [0.0003, 0.0003, 0.0005]}
+  - {name: battery,        mass_kg: 0.470, position_m: [0.0, 0.0, -0.045],
+     inertia_diag: [0.0035, 0.0035, 0.0060]}
+  - {name: avionics,       mass_kg: 0.045, position_m: [0.0, 0.0, 0.020],
+     inertia_diag: [0.00003, 0.00003, 0.00005]}
+  - {name: rc_telemetry,   mass_kg: 0.025, position_m: [-0.060, 0.0, 0.020],
+     inertia_diag: [0.00001, 0.00001, 0.00002]}
+  - {name: companion,      mass_kg: 0.180, position_m: [0.020, 0.0, -0.060],
+     inertia_diag: [0.0002, 0.0002, 0.0003]}
+  - {name: camera_gimbal,  mass_kg: 0.150, position_m: [0.090, 0.0, -0.070],
+     inertia_diag: [0.0001, 0.0001, 0.0001]}
+  - {name: wiring_pdb,     mass_kg: 0.075, position_m: [0.0, 0.0, -0.010],
+     inertia_diag: [0.0004, 0.0004, 0.0007]}
+  - {name: misc_hardware,  mass_kg: 0.080, position_m: [-0.080, 0.0, -0.020],
+     inertia_diag: [0.0001, 0.0001, 0.0002]}
+
+declared_total_kg: 1.934
