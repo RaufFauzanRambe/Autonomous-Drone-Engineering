@@ -1,0 +1,9 @@
+# Frame geometry defaults (see geometry/frame_model.py DEFAULTS).
+configuration: X          # motor pattern
+wheelbase_m: 0.450         # motor-to-motor diagonal
+arm_length_m: 0.225        # CoG to motor axis
+propeller_diameter_m: 0.3048
+
+top_plate_m: [0.155, 0.155, 0.002]
+bottom_plate_m: [0.175, 0.175, 0.0025]
+boom_cross_section_m: 0.016

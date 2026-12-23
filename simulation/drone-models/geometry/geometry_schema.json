@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/geometry.schema.json",
+  "title": "ADE frame geometry",
+  "type": "object",
+  "required": ["configuration", "wheelbase_m", "arm_length_m", "propeller_diameter_m"],
+  "properties": {
+    "configuration": { "type": "string", "enum": ["X", "x", "+", "plus"] },
+    "wheelbase_m": { "type": "number", "exclusiveMinimum": 0 },
+    "arm_length_m": { "type": "number", "exclusiveMinimum": 0 },
+    "propeller_diameter_m": { "type": "number", "exclusiveMinimum": 0 },
+    "top_plate_m": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 },
+                     "minItems": 3, "maxItems": 3 },
+    "bottom_plate_m": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 },
+                        "minItems": 3, "maxItems": 3 },
+    "boom_cross_section_m": { "type": "number", "exclusiveMinimum": 0 }
+  }
+}
