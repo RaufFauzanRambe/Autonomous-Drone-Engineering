@@ -1,0 +1,34 @@
+field_id,message,field,path,type,unit,description
+1,STATUS,sys_state,status.state,enum,,Flight state machine state
+2,STATUS,sys_mode,status.mode,enum,,Active flight mode
+3,STATUS,uptime,status.uptime_ms,uint32,ms,Milliseconds since boot
+4,STATUS,health_flags,status.health_flags,bitmask,,Bit0 imu Bit1 baro Bit2 gps Bit3 rc Bit4 power
+5,ATTITUDE,roll,attitude.roll_rad,float,rad,Roll angle (FRD body)
+6,ATTITUDE,pitch,attitude.pitch_rad,float,rad,Pitch angle (FRD body)
+7,ATTITUDE,yaw,attitude.yaw_rad,float,rad,Heading (NED)
+8,ATTITUDE,roll_rate,attitude.roll_rate_rads,float,rad/s,Body roll rate
+9,ATTITUDE,pitch_rate,attitude.pitch_rate_rads,float,rad/s,Body pitch rate
+10,ATTITUDE,yaw_rate,attitude.yaw_rate_rads,float,rad/s,Body yaw rate
+11,POSITION,north,position.north_m,float,m,World NED north
+12,POSITION,east,position.east_m,float,m,World NED east
+13,POSITION,down,position.down_m,float,m,World NED down
+14,POSITION,vel_n,position.velocity_n_mps,float,m/s,North velocity
+15,POSITION,vel_e,position.velocity_e_mps,float,m/s,East velocity
+16,POSITION,vel_d,position.velocity_d_mps,float,m/s,Down velocity
+17,POSITION,gps_fix,position.gps_fix,bool,,3D fix available
+18,BATTERY,voltage,battery.voltage_v,float,V,Pack voltage
+19,BATTERY,current,battery.current_a,float,A,Pack current (positive = discharge)
+20,BATTERY,remaining,battery.remaining_pct,float,%,State of charge
+21,BATTERY,cells,battery.cell_count,uint8,,Series cell count (4S)
+22,MOTORS,thrust,motors.thrust_pct,float,%,Mean commanded thrust
+23,MOTORS,rpm_fl,motors.rpm[0],float,rpm,Motor front-right speed
+24,MOTORS,rpm_fr,motors.rpm[1],float,rpm,Motor rear-right speed
+25,MOTORS,rpm_bl,motors.rpm[2],float,rpm,Motor rear-left speed
+26,MOTORS,rpm_br,motors.rpm[3],float,rpm,Motor front-left speed
+27,IMU,accel_x,imu.ax_mps2,float,m/s^2,Body accelerometer X
+28,IMU,accel_y,imu.ay_mps2,float,m/s^2,Body accelerometer Y
+29,IMU,accel_z,imu.az_mps2,float,m/s^2,Body accelerometer Z
+30,IMU,gyro_x,imu.gx_rads,float,rad/s,Body gyro X
+31,IMU,gyro_y,imu.gy_rads,float,rad/s,Body gyro Y
+32,IMU,gyro_z,imu.gz_rads,float,rad/s,Body gyro Z
+33,IMU,temp,imu.temperature_c,float,degC,IMU die temperature
