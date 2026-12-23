@@ -1,0 +1,19 @@
+# State estimator (EKF) configuration.
+model:
+  state: [position_ned_m, velocity_ned_mps]
+  dimensions: 6
+
+noise:
+  accel_sigma_mps2: 0.15        # process noise (accelerometer)
+  pos_sigma_m: 1.5             # GPS position measurement noise
+  vel_sigma_mps: 0.30           # GPS doppler velocity noise
+  initial_covariance: 10.0
+
+gating:
+  innovation_gate_chi2: 16.27  # 3 DoF @ 99.9%
+  max_consecutive_rejects: 10
+
+interfaces:
+  attitude_source: imu_complementary   # external attitude solution
+  gps_rate_hz: 10
+  predict_rate_hz: 100
