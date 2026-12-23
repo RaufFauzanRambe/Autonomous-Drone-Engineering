@@ -1,0 +1,36 @@
+# Telemetry pipeline configuration.
+link:
+  uart: UART4
+  baud: 57600
+  format: 8N1
+  radio_frequency_mhz: 915
+  protocol_version: 1
+
+rates_hz:
+  status: 2
+  attitude: 10
+  position: 5
+  battery: 1
+  motors: 5
+  imu: 10
+
+shedding:
+  enabled: true
+  drop_order: [MOTORS, POSITION, IMU, ATTITUDE]   # shed in this order
+  keep_always: [STATUS, BATTERY]
+
+logging:
+  enabled: true
+  path: results/raw-data/telemetry.csv
+  ring_size: 1000
+  flush_every: 50
+
+export:
+  directory: results/processed-data
+  formats: [csv, json]
+  include_types: [STATUS, ATTITUDE, POSITION, BATTERY]
+
+ground_station:
+  udp_endpoint: "127.0.0.1:14550"
+  crc_check: true
+  max_frame_bytes: 1024
