@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/map-format.schema.json",
+  "title": "ADE occupancy grid map format",
+  "type": "object",
+  "required": ["origin", "resolution_m", "cells", "data"],
+  "properties": {
+    "origin": {
+      "type": "object",
+      "required": ["latitude_deg", "longitude_deg", "altitude_m"],
+      "properties": {
+        "latitude_deg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "altitude_m": { "type": "number" }
+      }
+    },
+    "resolution_m": { "type": "number", "exclusiveMinimum": 0 },
+    "cells": {
+      "type": "object",
+      "required": ["north", "east"],
+      "properties": {
+        "north": { "type": "integer", "minimum": 1 },
+        "east": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "data": {
+      "type": "array",
+      "description": "Row-major grid, rows grow north, columns grow east. Values: -1 unknown, 0 free, 100 occupied.",
+      "items": {
+        "type": "array",
+        "items": { "type": "integer", "enum": [-1, 0, 100] }
+      }
+    }
+  }
+}
