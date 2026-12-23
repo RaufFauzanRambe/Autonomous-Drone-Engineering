@@ -1,0 +1,35 @@
+# Sensor calibration data (example values from a bench session).
+# Regenerate with the procedures in hardware/sensors/sensor_documentation.md
+# and write the results here; the pipeline reads this file at startup.
+
+metadata:
+  vehicle: ade-450
+  session: bench-2026-11-28
+  temperature_c: 24.8
+  samples_per_position: 500
+
+accelerometer:
+  method: six_position
+  bias_mps2: [0.042, -0.028, -0.091]
+  scale: [1.0031, 0.9982, 1.0006]
+  misalignment: [[1.0, 0.0008, -0.0004],
+                 [-0.0006, 1.0, 0.0011],
+                 [0.0003, -0.0009, 1.0]]
+  temperature_offset_mps2_per_c: [0.00012, -0.00007, 0.00021]
+  reference_temperature_c: 25.0
+
+gyroscope:
+  method: still_position
+  bias_rads: [0.00042, -0.00031, 0.00018]
+  scale: [1.0, 1.0, 1.0]
+  temperature_offset_rads_per_c: [0.000004, -0.000002, 0.000006]
+  reference_temperature_c: 25.0
+
+barometer:
+  method: qnh_offset
+  offset_pa: -12.4
+  reference: 101325.0
+
+gps:
+  antenna_lever_arm_m: [0.080, 0.0, 0.014]   # forward, right, down (FRD)
+  magnetic_declination_deg: 2.7
