@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/terrain.schema.json",
+  "title": "ADE terrain configuration",
+  "type": "object",
+  "required": ["type", "bounds_m"],
+  "properties": {
+    "type": { "type": "string", "enum": ["flat", "plane", "hills"] },
+    "bounds_m": { "type": "number", "exclusiveMinimum": 0 },
+    "params": {
+      "type": "object",
+      "properties": {
+        "amplitude_m": { "type": "number", "minimum": 0 },
+        "wavelength_m": { "type": "number", "exclusiveMinimum": 0 },
+        "slope": {
+          "type": "array", "items": { "type": "number" },
+          "minItems": 2, "maxItems": 2
+        }
+      }
+    }
+  }
+}

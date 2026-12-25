@@ -1,0 +1,8 @@
+# Terrain model defaults (see terrain_model.py DEFAULTS).
+type: hills
+bounds_m: 200.0
+
+params:
+  amplitude_m: 4.0        # hill height [m]
+  wavelength_m: 60.0      # dominant wavelength [m]
+  slope: [0.05, -0.02]    # plane tilt dh/dx, dh/dy for type: plane
