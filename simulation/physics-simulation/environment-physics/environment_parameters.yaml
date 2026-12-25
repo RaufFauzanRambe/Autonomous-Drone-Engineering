@@ -1,0 +1,15 @@
+# Environment physics defaults (see gravity_model.py / air_density_model.py).
+gravity:
+  model: wgs84_normal
+  latitude_deg: 45.0
+  altitude_m: 0.0
+
+atmosphere:
+  model: isa1976
+  sea_level_pressure_pa: 101325.0
+  sea_level_temperature_k: 288.15
+  lapse_rate_k_per_m: 0.0065
+  max_altitude_m: 20000.0
+
+wind:
+  model: none                    # wind provided per-world by the weather model
