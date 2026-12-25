@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/rigid-body.schema.json",
+  "title": "ADE rigid-body parameters",
+  "type": "object",
+  "required": ["mass_kg", "inertia"],
+  "properties": {
+    "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+    "inertia": {
+      "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 },
+      "minItems": 3, "maxItems": 3
+    },
+    "frames": { "type": "object" },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_body_rate_rads": { "type": "number", "exclusiveMinimum": 0 },
+        "max_accel_g": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

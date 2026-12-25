@@ -1,0 +1,12 @@
+# Rigid-body parameters (subset of drone_parameters.yaml).
+mass_kg: 1.934
+inertia: [0.021, 0.021, 0.038]   # Ixx, Iyy, Izz [kg*m^2], about the CoG
+
+frames:
+  world: NED
+  body: FRD
+  quaternion: "[w, x, y, z], body-to-world, Hamilton"
+
+limits:
+  max_body_rate_rads: 25.0       # structural limit
+  max_accel_g: 8.0                # avionics limit (navigation grade)
