@@ -1,0 +1,12 @@
+# Numerical methods defaults (see integration_model.py).
+integrator: rk4            # rk4 | euler
+dt: 0.002                  # default step [s]
+max_dt: 0.01
+min_dt: 1.0e-4
+
+stability:
+  tolerance: 1.0e-6         # Euler-vs-RK4 mismatch tolerance
+  max_halvings: 8
+
+energy_check:
+  relative_drift_tolerance: 0.01   # per 10 s of free fall
