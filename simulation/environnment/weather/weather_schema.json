@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/weather.schema.json",
+  "title": "ADE weather configuration",
+  "type": "object",
+  "required": ["wind_mean_mps"],
+  "properties": {
+    "wind_mean_mps": {
+      "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+    },
+    "gust_amplitude_mps": { "type": "number", "minimum": 0 },
+    "gust_period_s": { "type": "number", "exclusiveMinimum": 0 },
+    "turbulence_sigma_mps": { "type": "number", "minimum": 0 },
+    "precipitation_mm_h": { "type": "number", "minimum": 0 },
+    "visibility_m": { "type": "number", "minimum": 0 },
+    "temperature_c": { "type": "number" }
+  }
+}

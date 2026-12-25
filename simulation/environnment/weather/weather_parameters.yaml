@@ -1,0 +1,9 @@
+# Weather model defaults (see weather_model.py DEFAULTS).
+wind_mean_mps: [3.5, 2.5, 0.0]   # NED mean wind [m/s]
+gust_amplitude_mps: 2.5           # periodic gust amplitude [m/s]
+gust_period_s: 12.0               # gust cycle [s]
+turbulence_sigma_mps: 0.4          # OU turbulence intensity [m/s]
+
+precipitation_mm_h: 0.0           # rain rate [mm/h]
+visibility_m: 9000.0               # meteorological visibility [m]
+temperature_c: 14.0                # ambient temperature [degC]
