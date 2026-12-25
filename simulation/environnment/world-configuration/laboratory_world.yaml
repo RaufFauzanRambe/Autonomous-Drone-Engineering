@@ -1,0 +1,30 @@
+# Motion-capture laboratory: 5 x 5 x 3 m volume, zero wind, fixed light.
+name: mocap_lab
+description: OptiTrack volume for estimator/controls validation.
+
+origin:
+  latitude_deg: 52.3718
+  longitude_deg: 4.8962
+  altitude_m: 0.0
+
+gravity_mps2: 9.80665
+
+terrain:
+  type: flat
+  bounds_m: 2.5
+
+weather:
+  wind_mean_mps: [0.0, 0.0, 0.0]
+  gust_amplitude_mps: 0.0
+  turbulence_sigma_mps: 0.0
+  temperature_c: 22.0
+  visibility_m: 20.0
+  precipitation_mm_h: 0.0
+
+lighting:
+  model: fixed
+  time_of_day_h: 0.0
+  intensity_lux: 1000.0
+  color_temperature_k: 5000
+
+obstacles: []

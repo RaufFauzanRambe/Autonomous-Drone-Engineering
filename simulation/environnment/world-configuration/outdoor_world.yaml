@@ -1,0 +1,54 @@
+# Outdoor field: rolling terrain, moderate wind, trees and a shed.
+name: outdoor_field
+description: Open field with gentle hills, 5-6 m/s south-west wind.
+
+origin:
+  latitude_deg: 52.3718
+  longitude_deg: 4.8962
+  altitude_m: 0.0
+
+gravity_mps2: 9.80665
+
+terrain:
+  type: hills
+  bounds_m: 150.0
+  params:
+    amplitude_m: 4.0
+    wavelength_m: 60.0
+
+weather:
+  wind_mean_mps: [3.5, 2.5, 0.0]
+  gust_amplitude_mps: 2.5
+  gust_period_s: 12.0
+  turbulence_sigma_mps: 0.4
+  temperature_c: 14.0
+  visibility_m: 9000.0
+  precipitation_mm_h: 0.0
+
+lighting:
+  model: solar
+  time_of_day_h: 15.0
+  intensity_lux: 48000.0
+  color_temperature_k: 5300
+
+obstacles:
+  - id: tree-01
+    kind: tree
+    position_m: [12.0, -8.0, -2.4]
+    half_extents_m: [1.8, 1.8, 4.0]
+  - id: tree-02
+    kind: tree
+    position_m: [18.0, -14.0, -3.1]
+    half_extents_m: [2.0, 2.0, 4.5]
+  - id: tree-03
+    kind: tree
+    position_m: [7.0, 15.0, -2.1]
+    half_extents_m: [1.7, 1.7, 3.8]
+  - id: tree-04
+    kind: tree
+    position_m: [-11.0, 6.0, -1.8]
+    half_extents_m: [1.6, 1.6, 3.6]
+  - id: shed
+    kind: building
+    position_m: [-18.0, -12.0, -1.3]
+    half_extents_m: [3.0, 2.5, 1.3]

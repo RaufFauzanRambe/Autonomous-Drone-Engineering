@@ -1,0 +1,42 @@
+# Indoor flight lab: 10 x 10 x 4 m netted volume with two pillars.
+name: indoor_lab
+description: Indoor netted lab volume for confined-space tests.
+
+origin:
+  latitude_deg: 52.3718
+  longitude_deg: 4.8962
+  altitude_m: 0.0
+
+gravity_mps2: 9.80665
+
+terrain:
+  type: flat
+  bounds_m: 5.0          # +/- 5 m around the origin (10 m square)
+
+weather:
+  wind_mean_mps: [0.0, 0.0, 0.0]
+  gust_amplitude_mps: 0.0
+  turbulence_sigma_mps: 0.0
+  temperature_c: 21.0
+  visibility_m: 40.0
+  precipitation_mm_h: 0.0
+
+lighting:
+  model: indoor
+  time_of_day_h: 0.0
+  intensity_lux: 800.0
+  color_temperature_k: 4000
+
+obstacles:
+  - id: pillar-a
+    kind: pillar
+    position_m: [1.5, -1.0, -1.0]
+    half_extents_m: [0.1, 0.1, 1.0]
+  - id: pillar-b
+    kind: pillar
+    position_m: [-1.5, 1.0, -1.0]
+    half_extents_m: [0.1, 0.1, 1.0]
+  - id: table
+    kind: table
+    position_m: [0.0, 2.5, -0.4]
+    half_extents_m: [1.0, 0.75, 0.4]
