@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autonomous-drone-engineering.example/obstacle.schema.json",
+  "title": "ADE obstacle entry",
+  "type": "object",
+  "required": ["id", "kind", "position_m", "half_extents_m"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string" },
+    "position_m": {
+      "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+    },
+    "half_extents_m": {
+      "type": "array", "items": { "type": "number", "minimum": 0 },
+      "minItems": 3, "maxItems": 3
+    },
+    "rotation_yaw_rad": { "type": "number" }
+  }
+}

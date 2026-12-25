@@ -1,0 +1,53 @@
+{
+  "description": "Reusable obstacle templates for ADE worlds (NED, metres).",
+  "obstacles": [
+    {
+      "id": "tree-template",
+      "kind": "tree",
+      "position_m": [0.0, 0.0, -3.5],
+      "half_extents_m": [1.8, 1.8, 3.5]
+    },
+    {
+      "id": "pillar-template",
+      "kind": "pillar",
+      "position_m": [0.0, 0.0, -1.5],
+      "half_extents_m": [0.15, 0.15, 1.5]
+    },
+    {
+      "id": "shed-template",
+      "kind": "building",
+      "position_m": [0.0, 0.0, -1.3],
+      "half_extents_m": [3.0, 2.5, 1.3]
+    },
+    {
+      "id": "net-template",
+      "kind": "safety_net",
+      "position_m": [5.0, 0.0, -2.0],
+      "half_extents_m": [0.05, 5.0, 2.0]
+    },
+    {
+      "id": "vehicle-template",
+      "kind": "ground_vehicle",
+      "position_m": [0.0, 0.0, -0.8],
+      "half_extents_m": [2.2, 1.0, 0.8]
+    },
+    {
+      "id": "mast-template",
+      "kind": "antenna_mast",
+      "position_m": [0.0, 0.0, -6.0],
+      "half_extents_m": [0.3, 0.3, 6.0]
+    },
+    {
+      "id": "table-template",
+      "kind": "table",
+      "position_m": [0.0, 0.0, -0.4],
+      "half_extents_m": [1.0, 0.75, 0.4]
+    },
+    {
+      "id": "person-template",
+      "kind": "person",
+      "position_m": [0.0, 0.0, -0.9],
+      "half_extents_m": [0.3, 0.3, 0.9]
+    }
+  ]
+}
