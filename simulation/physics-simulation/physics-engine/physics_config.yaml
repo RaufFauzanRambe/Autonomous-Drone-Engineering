@@ -1,0 +1,22 @@
+# Physics engine defaults (see physics_model.py DEFAULTS).
+solver:
+  integrator: rk4          # rk4 | euler
+  dt: 0.002
+
+vehicle:
+  mass_kg: 1.934
+  inertia: [0.021, 0.021, 0.038]
+
+propulsion:
+  thrust_coefficient_n_per_rps2: 1.18e-5
+  torque_coefficient_nm_per_rps2: 2.36e-7
+  arm_length_m: 0.225
+  max_motor_omega_rps: 1150.0
+
+environment:
+  gravity_mps2: 9.80665
+  wind_ned_mps: [0.0, 0.0, 0.0]
+
+aerodynamics:
+  linear_drag_n_per_mps: 0.10
+  quadratic_drag_n_per_mps2: 0.0
